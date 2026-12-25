@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Video Brief Builder — Chibi Tỉnh Bơ</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#fff7ed;color:#1c1917}
+main{max-width:880px;margin:auto;padding:24px}h1{font-size:32px;margin:8px 0}.sub{color:#57534e}
+.card{background:#fff;border:1px solid #fed7aa;border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 4px 20px #0001}
+label{display:block;font-weight:650;margin:12px 0 5px}input,select,textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #d6d3d1;border-radius:10px;font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+button{background:#ea580c;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;margin:8px 8px 0 0}
+button.alt{background:#292524}pre{white-space:pre-wrap;background:#1c1917;color:#fafaf9;padding:16px;border-radius:12px;line-height:1.55}
+a{color:#c2410c}.cta{font-size:18px}
+</style></head><body><main>
+<p>😐 Chibi Tỉnh Bơ · Free shop tool</p>
+<h1>Product Video Brief Builder</h1>
+<p class="sub">Turn one product photo idea into a ready-to-send brief: hook, shot list, caption and checklist. Runs 100% in your browser — nothing is uploaded.</p>
+<div class="card">
+<div class="grid">
+<div><label>Product name</label><input id="product" value="Matte teal reusable bottle"></div>
+<div><label>Niche</label><select id="niche"><option>Beauty</option><option>Fashion</option><option>Food & drink</option><option>Home</option><option>Tech gadget</option><option>Pet</option><option>Fitness</option><option>Travel</option><option>Baby</option><option>Car accessory</option><option selected>Other shop product</option></select></div>
+<div><label>Main benefit</label><input id="benefit" value="keeps drinks cold all day"></div>
+<div><label>Customer pain point</label><input id="pain" value="warm water by noon"></div>
+<div><label>Price / offer (optional)</label><input id="price" value=""></div>
+<div><label>Style</label><select id="style"><option>Deadpan chibi holding the product</option><option>Before / after</option><option>Product in motion, close-up</option><option>Unboxing reveal</option><option>Problem → product → happy ending</option></select></div>
+</div>
+<label>Call to action</label><input id="cta" value="DM to order">
+<button onclick="build()">Build my brief</button><button class="alt" onclick="copyBrief()">Copy brief</button>
+</div>
+<div class="card"><h2>Your brief</h2><pre id="out">Press “Build my brief”.</pre></div>
+<div class="card cta"><strong>Want this made for you?</strong><br>
+Trial product video <strong>$4</strong> (longer than 8s, 9:16, captions, 1 revision) · Design <strong>$5</strong>.<br>
+Samples: <a href="https://youtube.com/@chibitinhbo">youtube.com/@chibitinhbo</a> · DM <a href="https://x.com/Johnsonjaebamy">@Johnsonjaebamy</a> on X with your product photo.<br>
+More free tools: <a href="https://jandj-glitch.github.io/chibi-shop-studio/">Chibi Shop Studio</a></div>
+<p class="sub">Original tool. No third-party code, fonts, music or stock assets. Only use product photos you own or have permission to use.</p>
+</main><script>
+const $=id=>document.getElementById(id);
+function build(){
+ const p=$('product').value.trim()||'your product',n=$('niche').value,b=$('benefit').value.trim()||'solves the problem',pain=$('pain').value.trim()||'the old way',price=$('price').value.trim(),style=$('style').value,cta=$('cta').value.trim()||'DM to order';
+ const hooks=[`Still dealing with ${pain}? Watch this.`,`POV: ${p} just fixed ${pain}.`,`Nobody talks about this ${n.toLowerCase()} upgrade…`];
+ $('out').textContent=
+`PRODUCT VIDEO BRIEF — ${p}
+Niche: ${n} | Format: 9:16 vertical, longer than 8s | Style: ${style}
+
+HOOK (pick one, on screen in first 2s):
+1. ${hooks[0]}
+2. ${hooks[1]}
+3. ${hooks[2]}
+
+SHOT LIST:
+0–2s  Hook: deadpan chibi stares at the problem — ${pain}.
+2–5s  Reveal: chibi holds/presents ${p} to camera, label facing viewer.
+5–9s  Proof: product in motion showing it ${b}. Close-up, no clutter.
+9s+   Payoff + CTA card: "${cta}"${price?` · ${price}`:''}
+
+CAPTION:
+${p} — ${b}. ${cta} 😐 #productvideo #shop #ugc #${n.replace(/[^a-z]/gi,'').toLowerCase()}
+
+CHECKLIST BEFORE SENDING:
+[ ] Clear product photo (front, label readable) — photo you own/have rights to
+[ ] Exact product name, colour and price/offer
+[ ] Logo file if you want it on the end card
+[ ] One sentence: who is it for?`;
+}
+function copyBrief(){build();navigator.clipboard&&navigator.clipboard.writeText($('out').textContent);}
+build();
+</script></body></html>
